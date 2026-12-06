@@ -502,10 +502,38 @@ footer strong {
         font-size: 16px;
     }
 }
+
+/* پنجره آغازین یادبود با پس‌زمینه شمع */
+#memorialWelcome{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:#050505 url('hadi-61-candle.svg') center center/cover no-repeat;}
+#memorialWelcome::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.08) 42%,rgba(0,0,0,.72));}
+.welcome-content{position:relative;z-index:1;width:min(760px,100%);text-align:center;padding:26px 18px;color:#f0d18c;text-shadow:0 2px 12px #000;}
+.welcome-content h2{font-size:clamp(23px,4vw,36px);margin:0 0 16px;color:#e7c477;}
+.welcome-content p{margin:12px 0;color:#eee;font-size:15px;}
+#memorialStartButton{border:2px solid #d6b36a;border-radius:40px;padding:13px 28px;background:rgba(8,8,8,.78);color:#f3cb70;font:700 18px Vazirmatn,Tahoma,sans-serif;cursor:pointer;box-shadow:0 0 22px rgba(214,179,106,.22);}
+#memorialStartButton:hover{background:rgba(70,45,10,.88);}
+#memorialAudioMessage{display:none;color:#fff;background:rgba(0,0,0,.72);padding:10px;border-radius:8px;margin:14px auto;max-width:560px;}
+#memorialWelcome.is-hidden{display:none;}
+.music-panel audio{width:100%;max-width:560px;}
+@media(max-width:600px){#memorialWelcome{background-position:center center}.welcome-content{padding:18px 10px}.welcome-content p{font-size:13px}#memorialStartButton{font-size:16px}}
+
 </style>
 </head>
 
 <body>
+
+<div id="memorialWelcome" role="dialog" aria-modal="true" aria-label="ورود به یادبود شهید هادی شه‌ولی">
+  <div class="welcome-content">
+    <h2>یادبود شهید هادی شه‌ولی</h2>
+    <p>برای شنیدن موسیقی یادبود، دکمهٔ زیر را انتخاب کنید.</p>
+    <button id="memorialStartButton" type="button">▶ ورود و پخش موسیقی</button>
+    <p id="memorialAudioMessage">پخش خودکار موسیقی ممکن نشد؛ پس از ورود می‌توانید از بخش موسیقی یادبود، پخش را آغاز کنید.</p>
+    <p>با یاد و احترام، برای آنکه نام‌ها در هیاهوی زمان گم نشوند.</p>
+  </div>
+</div>
+<audio id="memorialAudio" preload="metadata">
+  <source src="https://dl.newsong.ir/music/99/07/Bi%20Kalam%20Be%20Sooye%20To_%28www.newsong.ir%29.mp3" type="audio/mpeg">
+</audio>
+
 
 <div class="container">
 
@@ -622,6 +650,17 @@ footer strong {
 
 </section>
 
+
+<section class="section music-panel" style="text-align:center;">
+  <h3 class="section-title">موسیقی یادبود</h3>
+  <p style="color:var(--gold);">علی زندوکیلی – به سوی تو، نسخهٔ بی‌کلام؛ آغاز از دقیقهٔ ۱:۴۰</p>
+  <audio controls preload="metadata">
+    <source src="https://dl.newsong.ir/music/99/07/Bi%20Kalam%20Be%20Sooye%20To_%28www.newsong.ir%29.mp3" type="audio/mpeg">
+    مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
+  </audio>
+  <p style="font-size:11px;color:#999;">منبع فایل: نیو سانگ</p>
+</section>
+
 <!-- پیوندهای یادبود -->
 
 <!-- لینک ها -->
@@ -708,6 +747,37 @@ updateTimer();
 
 setInterval(updateTimer, 1000);
 
+</script>
+
+
+<script>
+(function(){
+ const overlay=document.getElementById("memorialWelcome");
+ const button=document.getElementById("memorialStartButton");
+ const audio=document.getElementById("memorialAudio");
+ const message=document.getElementById("memorialAudioMessage");
+ if(!overlay||!button||!audio)return;
+ button.addEventListener("click",async function(){
+   button.disabled=true;
+   button.textContent="در حال آماده‌سازی موسیقی…";
+   try{
+     if(audio.readyState===0){
+       await new Promise((resolve,reject)=>{
+         const timer=setTimeout(()=>reject(new Error("metadata timeout")),7000);
+         audio.addEventListener("loadedmetadata",()=>{clearTimeout(timer);resolve();},{once:true});
+         audio.addEventListener("error",()=>{clearTimeout(timer);reject(new Error("audio load error"));},{once:true});
+         audio.load();
+       });
+     }
+     audio.currentTime=100;
+     await audio.play();
+   }catch(error){
+     if(message)message.style.display="block";
+   }finally{
+     overlay.classList.add("is-hidden");
+   }
+ });
+})();
 </script>
 
 </body>
