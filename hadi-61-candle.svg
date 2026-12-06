@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+ <radialGradient id="bg"><stop offset="0" stop-color="#211405"/><stop offset=".48" stop-color="#090704"/><stop offset="1" stop-color="#020202"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffd96b" stop-opacity=".85"/><stop offset=".28" stop-color="#d88a16" stop-opacity=".28"/><stop offset="1" stop-color="#d88a16" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wax" x2="0" y2="1"><stop stop-color="#353535"/><stop offset=".35" stop-color="#111"/><stop offset="1" stop-color="#030303"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a1"/><stop offset=".25" stop-color="#ffc12f"/><stop offset=".65" stop-color="#9d5b08"/><stop offset="1" stop-color="#f8c34c"/></linearGradient>
+ <linearGradient id="flame" x2="0" y2="1"><stop stop-color="#fffde0"/><stop offset=".45" stop-color="#fff17a"/><stop offset=".8" stop-color="#ffb21c"/><stop offset="1" stop-color="#e65a00"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="42"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<ellipse cx="800" cy="500" rx="520" ry="420" fill="url(#glow)" filter="url(#blur)"/>
+<path d="M170 710 C390 610 1190 610 1430 710" fill="none" stroke="#6b3b08" stroke-width="28" opacity=".28" filter="url(#shadow)"/>
+<ellipse cx="800" cy="730" rx="560" ry="105" fill="none" stroke="#9c5e0b" stroke-width="20" opacity=".55"/>
+<ellipse cx="800" cy="718" rx="560" ry="105" fill="none" stroke="url(#gold)" stroke-width="9"/>
+<ellipse cx="800" cy="718" rx="455" ry="76" fill="none" stroke="#f4b52c" stroke-width="5" opacity=".55"/>
+<ellipse cx="800" cy="760" rx="370" ry="40" fill="#000" opacity=".8" filter="url(#shadow)"/>
+<rect x="475" y="425" width="650" height="300" rx="90" fill="url(#wax)" stroke="#4b453a" stroke-width="5"/>
+<ellipse cx="800" cy="432" rx="326" ry="62" fill="#090909" stroke="#62533a" stroke-width="8"/>
+<ellipse cx="800" cy="426" rx="294" ry="43" fill="url(#gold)"/>
+<ellipse cx="800" cy="418" rx="260" ry="25" fill="#ffbf35" opacity=".8"/>
+<path d="M800 430 C790 355 799 300 800 260" stroke="#24190d" stroke-width="15" stroke-linecap="round" fill="none"/>
+<ellipse cx="800" cy="250" rx="130" ry="220" fill="url(#glow)" filter="url(#blur)"/>
+<path d="M800 390 C720 315 750 230 800 105 C850 230 880 315 800 390Z" fill="url(#flame)"/>
+<path d="M800 375 C780 320 790 250 800 205 C815 280 820 330 800 375Z" fill="#fff9ce" opacity=".8"/>
+<path d="M0 860 Q800 820 1600 860" fill="none" stroke="#a56a16" stroke-opacity=".18" stroke-width="2"/>
+</svg>
