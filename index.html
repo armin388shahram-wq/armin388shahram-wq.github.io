@@ -186,6 +186,35 @@
             text-align: center;
         }
 
+        .search-results {
+            display: none;
+            margin-top: 10px;
+            border-top: 1px solid #34302a;
+            padding-top: 8px;
+        }
+
+        .search-result {
+            display: block;
+            padding: 8px 10px;
+            margin: 5px 0;
+            color: #eeeeee;
+            background: #191714;
+            border: 1px solid #3b3327;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .search-result:hover {
+            border-color: #c29a48;
+            color: #e4c477;
+        }
+
+        .person.search-highlight {
+            border: 2px solid #c29a48;
+            background: #242016;
+            box-shadow: 0 0 18px rgba(194,154,72,.22);
+        }
+
         /* =========================
            ARCHIVE ITEMS
         ========================= */
@@ -439,6 +468,7 @@
         <div id="searchEmpty" class="search-empty">
             موردی با این مشخصات پیدا نشد.
         </div>
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
     </section>
 
     <!-- آرشیو -->
@@ -1439,9 +1469,10 @@
     const input = document.getElementById("memorialSearch");
     const status = document.getElementById("searchStatus");
     const empty = document.getElementById("searchEmpty");
+    const resultsBox = document.getElementById("searchResults");
     const cards = Array.from(document.querySelectorAll(".archive .person"));
 
-    if (!input || !status || !empty || !cards.length) return;
+    if (!input || !status || !empty || !resultsBox || !cards.length) return;
 
     function normalize(value) {
         return String(value || "")
@@ -1455,37 +1486,72 @@
             .replace(/[٠-٩]/g, function (d) {
                 return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));
             })
+            .replace(/[\u200c\u200f]/g, " ")
             .replace(/\s+/g, " ")
             .trim();
+    }
+
+    function goToCard(card) {
+        cards.forEach(function (item) {
+            item.classList.remove("search-highlight");
+        });
+        card.classList.add("search-highlight");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function search() {
         const query = normalize(input.value);
         const terms = query.split(" ").filter(Boolean);
-        let visible = 0;
-
+        resultsBox.innerHTML = "";
         cards.forEach(function (card) {
-            const searchable = normalize(
-                card.textContent + " " + (card.getAttribute("data-search") || "")
-            );
-            const matches = !terms.length || terms.every(function (term) {
-                return searchable.includes(term);
-            });
-
-            card.style.display = matches ? "flex" : "none";
-            if (matches) visible++;
+            card.classList.remove("search-highlight");
         });
 
         if (!terms.length) {
             status.textContent = "نام شهید یا شماره پرونده را وارد کنید.";
-        } else {
-            status.textContent = visible + " مورد پیدا شد.";
+            empty.style.display = "none";
+            resultsBox.style.display = "none";
+            return [];
         }
 
-        empty.style.display = terms.length && visible === 0 ? "block" : "none";
+        const matches = cards.filter(function (card) {
+            const searchable = normalize(
+                card.textContent + " " + (card.getAttribute("data-search") || "")
+            );
+            return terms.every(function (term) {
+                return searchable.includes(term);
+            });
+        });
+
+        status.textContent = matches.length
+            ? matches.length + " مورد پیدا شد؛ برای رفتن به نام موردنظر روی آن کلیک کنید."
+            : "یافت نشد.";
+        empty.style.display = matches.length ? "none" : "block";
+        resultsBox.style.display = matches.length ? "block" : "none";
+
+        matches.forEach(function (card) {
+            const link = document.createElement("a");
+            link.className = "search-result";
+            link.href = "#" + (card.id || "");
+            link.textContent = card.querySelector(".person-name").textContent;
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                goToCard(card);
+            });
+            resultsBox.appendChild(link);
+        });
+
+        return matches;
     }
 
     input.addEventListener("input", search);
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            const matches = search();
+            if (matches.length) goToCard(matches[0]);
+        }
+    });
 })();
 </script>
 
