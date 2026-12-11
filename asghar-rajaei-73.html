@@ -558,9 +558,14 @@ footer strong {
 
     <div class="photo-panel">
         <img src="asghar-rajaei-73.jpg" alt="تصویر شهید اصغر رجایی" loading="eager">
-        <div class="timer-panel" aria-label="زمان شهادت در آبان ۱۳۹۸">
-            <div class="timer-heading">آبان ۱۳۹۸؛ ماه شهادت اصغر رجایی</div>
-            <div style="text-align:center;color:#eee;font-size:13px;padding:4px 2px;">روز دقیق شهادت در دست بررسی و تکمیل است.</div>
+        <div class="timer-panel" aria-label="مدت‌زمان سپری‌شده از شهادت در ۲۵ آبان ۱۳۹۸، ساعت ۱۲">
+            <div class="timer-heading">از ۲۵ آبان ۱۳۹۸، ساعت ۱۲ ظهر</div>
+            <div class="timer-grid">
+                <div class="timer-item"><strong id="days">۰</strong><span>روز</span></div>
+                <div class="timer-item"><strong id="hours">۰۰</strong><span>ساعت</span></div>
+                <div class="timer-item"><strong id="minutes">۰۰</strong><span>دقیقه</span></div>
+                <div class="timer-item"><strong id="seconds">۰۰</strong><span>ثانیه</span></div>
+            </div>
         </div>
         <div class="photo-caption">شهید اصغر رجایی</div>
     </div>
@@ -570,7 +575,7 @@ footer strong {
         <div class="detail"><span>نام</span><span>اصغر رجایی</span></div>
         <div class="detail"><span>عنوان یادبود</span><span>شهید راه آزادی</span></div>
         <div class="detail"><span>محل و خاستگاه</span><span>ماهشهر، خوزستان</span></div>
-        <div class="detail"><span>زمان شهادت</span><span>آبان ۱۳۹۸</span></div>
+        <div class="detail"><span>زمان شهادت</span><span>۲۵ آبان ۱۳۹۸، ساعت ۱۲ ظهر</span></div>
         <div class="detail"><span>محل جان‌باختن</span><span>نیزار ماهشهر</span></div>
     </div>
 
@@ -585,12 +590,12 @@ footer strong {
         <br><br>
         بر اساس اطلاعات اولیه‌ای که برای این یادبود در اختیار آرشیو «خون جاری خوزستان» قرار گرفته، او با شلیک گلوله نیروهای حکومتی به شهادت رسید.
         <br><br>
-        اطلاعات بیشتر دربارهٔ زندگی شخصی و روز دقیق شهادت او هنوز در دسترس آرشیو نیست؛ این صفحه به‌عنوان یادبودی اولیه منتشر می‌شود و با دریافت روایت‌ها و اسناد معتبر تکمیل خواهد شد.
+        اطلاعات بیشتر دربارهٔ زندگی شخصی او هنوز در دسترس آرشیو نیست؛ این صفحه به‌عنوان یادبودی اولیه منتشر می‌شود و با دریافت روایت‌ها و اسناد معتبر تکمیل خواهد شد.
         <br><br>
         یاد و نام شهید اصغر رجایی گرامی و ماندگار باد.
     </div>
     <div class="source">
-        این صفحه بر پایهٔ اطلاعات اولیهٔ ارائه‌شده برای یادبود شهید اصغر رجایی تنظیم شده است. جزئیات تکمیلی و تاریخ دقیق شهادت در انتظار بررسی و تکمیل است.
+        این صفحه بر پایهٔ اطلاعات اولیهٔ ارائه‌شده برای یادبود شهید اصغر رجایی تنظیم شده است. جزئیات تکمیلی زندگی او در انتظار بررسی و تکمیل است.
     </div>
 </section>
 
@@ -689,6 +694,28 @@ footer strong {
      overlay.classList.add("is-hidden");
    }
  });
+})();
+</script>
+
+
+<script>
+(function(){
+ const startDate=new Date(2019,10,16,12,0,0);
+ const fa=new Intl.NumberFormat("fa-IR");
+ function updateTimer(){
+   const now=new Date();
+   let diff=Math.max(0,now-startDate);
+   const days=Math.floor(diff/86400000);
+   diff%=86400000;
+   const hours=Math.floor(diff/3600000);
+   diff%=3600000;
+   const minutes=Math.floor(diff/60000);
+   const seconds=Math.floor((diff%60000)/1000);
+   const values={days:fa.format(days),hours:fa.format(hours).padStart(2,"۰"),minutes:fa.format(minutes).padStart(2,"۰"),seconds:fa.format(seconds).padStart(2,"۰")};
+   Object.keys(values).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=values[id];});
+ }
+ updateTimer();
+ setInterval(updateTimer,1000);
 })();
 </script>
 
