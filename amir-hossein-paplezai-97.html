@@ -22,10 +22,10 @@ header { display:flex; align-items:center; gap:20px; padding:18px 28px; border-b
 .brand p { margin:3px 0 0; color:#e5d9c7; font-size:14px; }
 nav { display:flex; gap:18px; font-size:14px; white-space:nowrap; }
 nav a { color:#eee; text-decoration:none; }
-.hero { display:grid; grid-template-columns:42% 58%; min-height:560px; }
-.portrait { min-height:560px; background:linear-gradient(0deg,rgba(0,0,0,.25),transparent 40%),url("amir-hossein-paplezai-97.jpg") center center/cover no-repeat; position:relative; }
+.hero { display:flex; flex-direction:column; min-height:0; }
+.portrait { width:100%; min-height:560px; background:linear-gradient(0deg,rgba(0,0,0,.25),transparent 40%),url("amir-hossein-paplezai-97.jpg") center center/cover no-repeat; position:relative; }
 .portrait::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 70%,#080808 100%); }
-.details { padding:45px 35px 28px; display:flex; flex-direction:column; justify-content:center; }
+.details { padding:28px 35px 28px; display:flex; flex-direction:column; justify-content:center; }
 .kicker { color:var(--gold); font-size:14px; letter-spacing:1px; }
 h2 { font-size:clamp(38px,6vw,68px); line-height:1.3; margin:8px 0 10px; font-weight:900; }
 h2 span { color:var(--red); }
@@ -35,6 +35,7 @@ h2 span { color:var(--red); }
 .fact:nth-child(2n) { border-left:0; }
 .fact b { display:block; color:var(--gold); font-size:15px; margin-bottom:6px; }
 .fact span { font-size:17px; }
+.hero > .timer { width:min(760px,calc(100% - 48px)); margin:-34px auto 0; position:relative; z-index:2; }
 .timer { border:3px solid var(--gold); border-radius:17px; padding:15px 14px 18px; background:rgba(0,0,0,.82); box-shadow:0 0 20px #a66a2530; }
 .timer h3 { text-align:center; color:var(--gold); font-size:20px; margin:0 0 12px; }
 .units { display:grid; grid-template-columns:repeat(4,1fr); direction:ltr; }
@@ -49,16 +50,18 @@ h2 span { color:var(--red); }
 .action { display:block; border:1px solid #9e692d; border-radius:30px; padding:14px 18px; text-align:center; font-weight:800; font-size:17px; background:linear-gradient(100deg,#8b1bc6,#e51d70,#f0a52c); color:white; text-decoration:none; }
 .action.secondary { background:#100d09; border-color:#8f1b1c; color:#f5e6c8; }
 .motto { text-align:center; border-top:2px solid #8e1018; border-bottom:2px solid #8e1018; padding:18px; color:#eee; font-size:clamp(20px,3vw,30px); font-weight:700; }
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px 4px;color:var(--gold);font-size:14px;text-align:center;animation:cuePulse 1.8s ease-in-out infinite;}.scroll-cue b{font-size:34px;line-height:1;font-weight:400;}@keyframes cuePulse{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(7px);opacity:1}}
 footer { padding:18px; text-align:center; color:#cbbd9f; font-size:14px; }
 footer a { color:var(--gold); text-decoration:none; }
 @media(max-width:720px) {
  header { padding:12px 14px; gap:10px; flex-wrap:wrap; }
  .logo { width:64px; height:64px; }
  nav { width:100%; justify-content:space-around; font-size:12px; gap:6px; }
- .hero { grid-template-columns:1fr; min-height:0; }
- .portrait { min-height:420px; background-position:center 30%; }
+ .hero { display:flex; flex-direction:column; min-height:0; }
+ .portrait { width:100%; min-height:420px; background-position:center 30%; }
  .portrait::after { background:linear-gradient(0deg,#080808 0%,transparent 48%); }
- .details { padding:10px 18px 22px; margin-top:-20px; position:relative; }
+ .hero > .timer { width:calc(100% - 28px); margin:-24px auto 0; }
+ .details { padding:20px 18px 22px; margin-top:0; position:relative; }
  h2 { font-size:42px; }
  .subtitle { margin-bottom:18px; }
  .facts { margin-bottom:16px; padding:12px 0; }
@@ -76,7 +79,7 @@ footer a { color:var(--gold); text-decoration:none; }
 /* پنجره ورود و پخش موسیقی یادبود */
 #memorialWelcome{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:#050505 url('hadi-61-candle.svg') center center/cover no-repeat;}
 #memorialWelcome::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.08) 42%,rgba(0,0,0,.72));}
-.welcome-content{position:relative;z-index:1;width:min(760px,100%);text-align:center;padding:26px 18px;color:#f0d18c;text-shadow:0 2px 12px #000;}
+.welcome-candle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:0;}.welcome-content{position:relative;z-index:1;width:min(760px,100%);text-align:center;padding:26px 18px;color:#f0d18c;text-shadow:0 2px 12px #000;}
 .welcome-content h2{font-size:clamp(23px,4vw,36px);margin:0 0 16px;color:#e7c477;}
 .welcome-content p{margin:12px 0;color:#eee;font-size:15px;}
 #memorialStartButton{border:2px solid #d6b36a;border-radius:40px;padding:13px 28px;background:rgba(8,8,8,.78);color:#f3cb70;font:700 18px Vazirmatn,Tahoma,sans-serif;cursor:pointer;box-shadow:0 0 22px rgba(214,179,106,.22);}
@@ -97,6 +100,7 @@ footer a { color:var(--gold); text-decoration:none; }
 </head>
 <body>
 <div id="memorialWelcome" role="dialog" aria-modal="true" aria-label="ورود به یادبود شهید امیرحسین پاپلزایی">
+  <img class="welcome-candle" src="hadi-61-candle.svg" alt="شمع روشن یادبود">
   <div class="welcome-content">
     <h2>یادبود شهید امیرحسین پاپلزایی</h2>
     <p>برای ورود به صفحهٔ یادبود و شنیدن موسیقی، دکمهٔ زیر را انتخاب کنید.</p>
@@ -125,6 +129,15 @@ footer a { color:var(--gold); text-decoration:none; }
 </header>
 <section class="hero">
   <div class="portrait" role="img" aria-label="تصویر یادبود امیرحسین پاپلزایی"></div>
+    <div class="timer">
+      <h3>روزها، ساعت‌ها، دقایق و ثانیه‌هایی که از نبودن امیرحسین گذشت</h3>
+      <div class="units">
+        <div class="unit"><div class="num" id="days">۰۰۰</div><small>روز</small></div>
+        <div class="unit"><div class="num" id="hours">۰۰</div><small>ساعت</small></div>
+        <div class="unit"><div class="num" id="minutes">۰۰</div><small>دقیقه</small></div>
+        <div class="unit"><div class="num" id="seconds">۰۰</div><small>ثانیه</small></div>
+      </div>
+    </div>
   <div class="details">
     <div class="kicker">صفحه یادبود شماره ۹۷</div>
     <h2>امیرحسین <span>پاپلزایی</span></h2>
@@ -137,17 +150,10 @@ footer a { color:var(--gold); text-decoration:none; }
       <div class="fact"><b>تحصیلات</b><span>—</span></div>
       <div class="fact"><b>کشور</b><span>ایران</span></div>
     </div>
-    <div class="timer">
-      <h3>روزها، ساعت‌ها، دقایق و ثانیه‌هایی که از نبودن امیرحسین گذشت</h3>
-      <div class="units">
-        <div class="unit"><div class="num" id="days">۰۰۰</div><small>روز</small></div>
-        <div class="unit"><div class="num" id="hours">۰۰</div><small>ساعت</small></div>
-        <div class="unit"><div class="num" id="minutes">۰۰</div><small>دقیقه</small></div>
-        <div class="unit"><div class="num" id="seconds">۰۰</div><small>ثانیه</small></div>
-      </div>
-    </div>
+
   </div>
 </section>
+<div class="scroll-cue" aria-label="برای دیدن ادامه صفحه به پایین بروید"><span>برای دیدن ادامهٔ یادبود، به پایین بروید</span><b>⌄</b></div>
 <section class="lower">
   <article class="story">
     <h3>روایت زندگی</h3>
