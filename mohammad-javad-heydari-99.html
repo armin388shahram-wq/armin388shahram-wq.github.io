@@ -679,25 +679,31 @@ footer strong {
  const audio=document.getElementById("memorialAudio");
  const message=document.getElementById("memorialAudioMessage");
  if(!overlay||!button||!audio)return;
- button.addEventListener("click",async function(){
+ button.addEventListener("click",function(){
    button.disabled=true;
-   button.textContent="در حال آماده‌سازی موسیقی…";
-   try{
-     if(audio.readyState===0){
-       await new Promise((resolve,reject)=>{
-         const timer=setTimeout(()=>reject(new Error("metadata timeout")),7000);
-         audio.addEventListener("loadedmetadata",()=>{clearTimeout(timer);resolve();},{once:true});
-         audio.addEventListener("error",()=>{clearTimeout(timer);reject(new Error("audio load error"));},{once:true});
-         audio.load();
-       });
+   button.textContent="در حال پخش موسیقی…";
+   if(message)message.style.display="none";
+   const seekToPreferredStart=function(){
+     if(Number.isFinite(audio.duration)&&audio.duration>100){
+       try{audio.currentTime=100;}catch(e){}
      }
-     audio.currentTime=100;
-     await audio.play();
-   }catch(error){
-     if(message)message.style.display="block";
-   }finally{
+   };
+   if(audio.readyState>=1)seekToPreferredStart();
+   else audio.addEventListener("loadedmetadata",seekToPreferredStart,{once:true});
+   const playRequest=audio.play();
+   if(playRequest&&typeof playRequest.then==="function"){
+     playRequest.then(function(){
+       overlay.classList.add("is-hidden");
+     }).catch(function(){
+       if(message)message.style.display="block";
+       overlay.classList.add("is-hidden");
+     });
+   }else{
      overlay.classList.add("is-hidden");
    }
+ });
+ audio.addEventListener("error",function(){
+   if(message)message.style.display="block";
  });
 })();
 </script>
