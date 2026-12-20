@@ -723,16 +723,35 @@ footer strong {
 <script>
 (function(){
  const cue=document.getElementById("scrollCue");
+ const footer=document.querySelector("footer");
  if(!cue)return;
+ function hideCue(hidden){
+   cue.classList.toggle("is-hidden",hidden);
+ }
  function updateCue(){
+   const body=document.body;
    const root=document.documentElement;
-   const nearBottom=window.scrollY+window.innerHeight>=root.scrollHeight-220;
-   cue.classList.toggle("is-hidden",nearBottom);
+   const pageHeight=Math.max(
+     root.scrollHeight,root.offsetHeight,root.clientHeight,
+     body.scrollHeight,body.offsetHeight,body.clientHeight
+   );
+   const currentBottom=(window.pageYOffset||root.scrollTop||body.scrollTop||0)+window.innerHeight;
+   hideCue(currentBottom>=pageHeight-100);
+ }
+ if("IntersectionObserver" in window && footer){
+   const observer=new IntersectionObserver(function(entries){
+     if(entries.some(function(entry){return entry.isIntersecting;}))hideCue(true);
+     else updateCue();
+   },{root:null,threshold:0.01,rootMargin:"0px 0px 0px 0px"});
+   observer.observe(footer);
  }
  window.addEventListener("scroll",updateCue,{passive:true});
  window.addEventListener("resize",updateCue);
  window.addEventListener("load",updateCue);
+ window.addEventListener("pageshow",updateCue);
  updateCue();
+ setTimeout(updateCue,300);
+ setTimeout(updateCue,1000);
 })();
 </script>
 
