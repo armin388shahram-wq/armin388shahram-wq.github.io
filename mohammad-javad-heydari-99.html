@@ -499,7 +499,7 @@ footer strong {
     }
 }
 
-/* راهنمای دیدن ادامه صفحه؛ آزمایشی برای یادبود شماره ۸۶ */
+/* راهنمای دیدن ادامه صفحه */
 #scrollCue{position:fixed;z-index:50;bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:245px;padding:8px 18px 7px;border:1px solid rgba(214,179,106,.8);border-radius:24px;background:rgba(8,8,8,.88);color:#f0d18c;text-decoration:none;text-align:center;box-shadow:0 3px 18px rgba(0,0,0,.65);font-size:13px;line-height:1.7;backdrop-filter:blur(6px);transition:opacity .35s ease,visibility .35s ease;}
 #scrollCue .cue-arrows{font-size:22px;line-height:1;color:#e3bd70;letter-spacing:5px;animation:cueBounce 1.35s infinite;}
 #scrollCue.is-hidden{opacity:0;visibility:hidden;pointer-events:none;}
@@ -534,7 +534,7 @@ footer strong {
     <p>با یاد و احترام، برای آنکه نام‌ها در هیاهوی زمان گم نشوند.</p>
   </div>
 </div>
-<audio id="memorialAudio" preload="metadata">
+<audio id="memorialAudio" preload="auto">
   <source src="https://dl.newsong.ir/music/99/07/Bi%20Kalam%20Be%20Sooye%20To_%28www.newsong.ir%29.mp3" type="audio/mpeg">
 </audio>
 
@@ -629,6 +629,7 @@ footer strong {
     <source src="https://dl.newsong.ir/music/99/07/Bi%20Kalam%20Be%20Sooye%20To_%28www.newsong.ir%29.mp3" type="audio/mpeg">
     مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
   </audio>
+  <p id="musicPlaybackStatus" role="status" aria-live="polite" style="font-size:12px;color:#e7c477;min-height:1.6em;">برای پخش، دکمهٔ ▶ را بزنید.</p>
   <p style="font-size:11px;color:#999;">منبع فایل: نیو سانگ</p>
 </section>
 
@@ -678,33 +679,60 @@ footer strong {
  const button=document.getElementById("memorialStartButton");
  const audio=document.getElementById("memorialAudio");
  const message=document.getElementById("memorialAudioMessage");
+ const status=document.getElementById("musicPlaybackStatus");
  if(!overlay||!button||!audio)return;
+ function showStatus(text){
+   if(status)status.textContent=text;
+   if(message){message.textContent=text;message.style.display="block";}
+ }
+ function seekToPreferredStart(){
+   if(Number.isFinite(audio.duration)&&audio.duration>100){
+     try{audio.currentTime=100;}catch(e){}
+   }
+ }
  button.addEventListener("click",function(){
    button.disabled=true;
-   button.textContent="در حال پخش موسیقی…";
+   button.textContent="در حال اتصال به موسیقی…";
    if(message)message.style.display="none";
-   const seekToPreferredStart=function(){
-     if(Number.isFinite(audio.duration)&&audio.duration>100){
-       try{audio.currentTime=100;}catch(e){}
-     }
-   };
    if(audio.readyState>=1)seekToPreferredStart();
    else audio.addEventListener("loadedmetadata",seekToPreferredStart,{once:true});
    const playRequest=audio.play();
    if(playRequest&&typeof playRequest.then==="function"){
      playRequest.then(function(){
        overlay.classList.add("is-hidden");
+       if(status)status.textContent="موسیقی در حال پخش است.";
      }).catch(function(){
-       if(message)message.style.display="block";
-       overlay.classList.add("is-hidden");
+       button.disabled=false;
+       button.textContent="▶ تلاش دوباره برای پخش موسیقی";
+       showStatus("پخش موسیقی از منبع بیرونی ناموفق بود. لطفاً از پخش‌کنندهٔ بخش موسیقی دوباره امتحان کنید.");
      });
    }else{
      overlay.classList.add("is-hidden");
    }
  });
- audio.addEventListener("error",function(){
-   if(message)message.style.display="block";
+ audio.addEventListener("playing",function(){
+   if(status)status.textContent="موسیقی در حال پخش است.";
  });
+ audio.addEventListener("error",function(){
+   showStatus("فایل موسیقی از سرور میزبان دریافت نشد؛ ممکن است منبع بیرونی موقتاً در دسترس نباشد.");
+   button.disabled=false;
+   button.textContent="▶ ورود و تلاش دوباره برای پخش";
+ });
+})();
+</script>
+<script>
+(function(){
+ const cue=document.getElementById("scrollCue");
+ if(!cue)return;
+ function updateCue(){
+   const root=document.documentElement;
+   const nearBottom=window.scrollY+window.innerHeight>=root.scrollHeight-220;
+   cue.classList.toggle("is-hidden",nearBottom);
+ }
+ window.addEventListener("scroll",updateCue,{passive:true});
+ window.addEventListener("resize",updateCue);
+ window.addEventListener("load",updateCue);
+ updateCue();
 })();
 </script>
 
