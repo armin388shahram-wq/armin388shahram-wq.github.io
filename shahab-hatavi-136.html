@@ -573,6 +573,15 @@ footer strong {
              alt="گل رز در قاب یادبود شهید شهاب حطاوی"
              loading="eager"
              decoding="async">
+        <div class="timer-panel" aria-label="مدت‌زمان سپری‌شده از ۵ آبان ۱۳۹۸، ساعت ۱۲ ظهر">
+            <div class="timer-heading">ایامی که بی‌او سپری شد</div>
+            <div class="timer-grid">
+                <div class="timer-item"><strong id="days">۰</strong><span>روز</span></div>
+                <div class="timer-item"><strong id="hours">۰۰</strong><span>ساعت</span></div>
+                <div class="timer-item"><strong id="minutes">۰۰</strong><span>دقیقه</span></div>
+                <div class="timer-item"><strong id="seconds">۰۰</strong><span>ثانیه</span></div>
+            </div>
+        </div>
         <div class="photo-caption">یاد و نام شهید شهاب حطاوی گرامی باد</div>
     </div>
 
@@ -581,7 +590,7 @@ footer strong {
         <div class="detail"><span>نام</span><span>شهاب حطاوی</span></div>
         <div class="detail"><span>وابستگی جغرافیایی</span><span>استان خوزستان</span></div>
         <div class="detail"><span>دورهٔ جان‌باختن</span><span>اعتراضات آبان ۱۳۹۸</span></div>
-        <div class="detail"><span>تاریخ دقیق</span><span>در دست بررسی</span></div>
+        <div class="detail"><span>تاریخ شهادت</span><span>۵ آبان ۱۳۹۸</span></div>
         <div class="detail"><span>تصویر</span><span>در انتظار دریافت از خانواده و آشنایان</span></div>
         <div class="detail"><span>اطلاعات زندگی‌نامه</span><span>در حال گردآوری</span></div>
     </div>
@@ -752,6 +761,35 @@ footer strong {
 })();
 </script>
 
+
+<script>
+(function(){
+ const startDate=new Date("2019-10-27T12:00:00+03:30");
+ const fa=new Intl.NumberFormat("fa-IR");
+ function updateTimer(){
+   const now=new Date();
+   let diff=Math.max(0,now-startDate);
+   const days=Math.floor(diff/86400000);
+   diff%=86400000;
+   const hours=Math.floor(diff/3600000);
+   diff%=3600000;
+   const minutes=Math.floor(diff/60000);
+   const seconds=Math.floor((diff%60000)/1000);
+   const values={
+     days:fa.format(days),
+     hours:fa.format(hours).padStart(2,"۰"),
+     minutes:fa.format(minutes).padStart(2,"۰"),
+     seconds:fa.format(seconds).padStart(2,"۰")
+   };
+   Object.keys(values).forEach(function(id){
+     const el=document.getElementById(id);
+     if(el)el.textContent=values[id];
+   });
+ }
+ updateTimer();
+ setInterval(updateTimer,1000);
+})();
+</script>
 </body>
 </html>
 
